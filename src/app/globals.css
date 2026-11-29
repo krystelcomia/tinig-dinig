@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fbff;
+  --foreground: #0b1f3a;
+  --navy-950: #07152b;
+  --navy-900: #0b1f3a;
+  --royal-600: #1d4ed8;
+  --royal-500: #2563eb;
+  --sky-100: #dbeafe;
+  --sky-50: #eff6ff;
+  --cyan-accent: #0ea5e9;
+  --muted: #64748b;
+  --border: #dbe7f5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes pulseBar {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.waveform-bar {
+  animation: pulseBar 1.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* Custom subtle scrollbars for transcript reader */
+.transcript-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.transcript-scroll::-webkit-scrollbar-track {
+  background: #eff6ff;
+  border-radius: 9999px;
+}
+.transcript-scroll::-webkit-scrollbar-thumb {
+  background: #93c5fd;
+  border-radius: 9999px;
+}
+.transcript-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
