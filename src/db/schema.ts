@@ -36,6 +36,7 @@ export const user = pgTable(
     accountStatus: text("account_status").notNull().default("active"), // "active" | "deactivated"
     gradeOrSection: text("grade_or_section"),
     termsAcceptedAt: timestamp("terms_accepted_at", { withTimezone: true }),
+    recoveryCodeHash: text("recovery_code_hash"),
     preferredFontSize: integer("preferred_font_size").notNull().default(18),
     preferredLineSpacing: text("preferred_line_spacing").notNull().default("relaxed"), // "compact" | "normal" | "relaxed" | "loose"
     emailNotifications: boolean("email_notifications").notNull().default(true),

@@ -396,7 +396,7 @@ export function AdminStudentsClient({
                 onClick={() => setConfirmToggle(null)}
                 className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700"
               >
-                Cancel
+                Kanselahin
               </button>
               <button
                 type="button"

@@ -159,9 +159,9 @@ export function ExploreClient({
             </span>
             {[
               { id: "all", label: "Lahat", icon: BookOpen },
-              { id: "audio", label: "Audio Available", icon: Headphones },
-              { id: "video", label: "Video Available", icon: Video },
-              { id: "text", label: "Text Only", icon: FileText },
+              { id: "audio", label: "May Audio", icon: Headphones },
+              { id: "video", label: "May Video", icon: Video },
+              { id: "text", label: "Teksto Lamang", icon: FileText },
             ].map((opt) => {
               const Icon = opt.icon;
               const active = type === opt.id;
@@ -207,9 +207,9 @@ export function ExploreClient({
               }
               className="rounded-xl border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0b1f3a] outline-none focus:border-[#1d4ed8]"
             >
-              <option value="recent">Pinakabago (Recently Added)</option>
-              <option value="popular">Pinakapinapakinggan (Most Popular)</option>
-              <option value="highest_rated">Pinakamataas ang Rating (Highest Rated)</option>
+              <option value="recent">Pinakabago</option>
+              <option value="popular">Pinakapinapakinggan</option>
+              <option value="highest_rated">Pinakamataas ang Rating</option>
               <option value="alphabetical">Alpabetikal (A–Z)</option>
             </select>
           </div>
@@ -297,7 +297,7 @@ export function ExploreClient({
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((piece) => (
-            <PieceCard key={piece.id} piece={piece} ctaLabel="View Piece" />
+            <PieceCard key={piece.id} piece={piece} ctaLabel="Tingnan ang Piyesa" />
           ))}
         </div>
       )}

@@ -28,13 +28,13 @@ interface StudentShellProps {
 }
 
 const STUDENT_NAV = [
-  { href: "/dashboard", label: "My Dashboard", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Aking Dashboard", icon: LayoutDashboard },
   { href: "/explore", label: "Mga Piyesa", icon: Compass },
-  { href: "/history", label: "History", icon: History },
-  { href: "/my-reviews", label: "My Ratings & Reviews", icon: Star },
-  { href: "/favorites", label: "Favorites", icon: Heart },
-  { href: "/notifications", label: "Notifications", icon: Bell },
-  { href: "/profile", label: "Profile & Settings", icon: UserCog },
+  { href: "/history", label: "Kasaysayan", icon: History },
+  { href: "/my-reviews", label: "Mga Rating at Puna", icon: Star },
+  { href: "/favorites", label: "Mga Paborito", icon: Heart },
+  { href: "/notifications", label: "Mga Abiso", icon: Bell },
+  { href: "/profile", label: "Profile at Mga Setting", icon: UserCog },
 ];
 
 export function StudentShell({
@@ -59,7 +59,7 @@ export function StudentShell({
           </p>
         </div>
 
-        <nav className="mt-6 space-y-1.5" aria-label="Student Navigation">
+        <nav className="mt-6 space-y-1.5" aria-label="Nabigasyon ng Mag-aaral">
           {STUDENT_NAV.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -108,7 +108,7 @@ export function StudentShell({
           <Link
             href="/notifications"
             className="relative rounded-xl border border-blue-100 p-2 text-slate-600"
-            aria-label="Notifications"
+            aria-label="Mga Abiso"
           >
             <Bell className="h-5 w-5" />
             {unreadNotifications > 0 && (
@@ -121,7 +121,7 @@ export function StudentShell({
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
             className="rounded-xl border border-blue-100 p-2 text-[#0b1f3a]"
-            aria-label="Toggle Menu"
+            aria-label="Buksan ang menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -142,11 +142,11 @@ export function StudentShell({
       )}
 
       {/* Desktop Layout */}
-      <div className="mx-auto flex max-w-[1440px]">
+      <div className="flex w-full">
         <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-r border-blue-100 bg-white p-5 lg:block">
           {navContent}
         </aside>
-        <main className="min-w-0 flex-1 px-4 py-8 sm:px-8">{children}</main>
+        <main className="min-w-0 flex-1 px-4 py-8 sm:px-6">{children}</main>
       </div>
     </div>
   );

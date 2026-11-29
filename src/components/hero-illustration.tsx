@@ -2,7 +2,7 @@ import { Headphones, Play, Volume2, BookOpenCheck } from "lucide-react";
 
 export function HeroIllustration() {
   return (
-    <div className="relative mx-auto w-full max-w-lg">
+    <div className="relative w-full">
       {/* Ambient soft blue glow */}
       <div
         className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-sky-200/50 via-blue-100/40 to-cyan-100/50 blur-2xl"
@@ -38,7 +38,7 @@ export function HeroIllustration() {
             <div>
               <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold text-sky-200">
                 <Volume2 className="h-3 w-3" />
-                Voice-over
+                Boses-Salaysay
               </span>
               {/* Waveform visualization */}
               <div className="mt-5 flex h-12 items-end gap-1" aria-hidden="true">

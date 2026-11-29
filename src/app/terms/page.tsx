@@ -6,15 +6,15 @@ export default function TermsOfUsePage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#f8fbff]">
       <header className="border-b border-blue-100 bg-white">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+        <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6">
           <BrandLogo />
           <Link href="/" className="text-sm font-semibold text-[#1d4ed8] hover:underline">
-            Bumalik sa Home
+            Bumalik sa Tahanan
           </Link>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6">
+      <main className="w-full flex-1 px-4 py-10 sm:px-6">
         <article className="rounded-3xl border border-blue-100 bg-white p-8 shadow-xs sm:p-10">
           <h1 className="font-serif text-3xl font-bold text-[#0b1f3a]">
             Mga Tuntunin ng Paggamit

@@ -174,9 +174,9 @@ export function PieceReviews({
           </div>
         ) : viewer.role === "admin" ? (
           <div className="rounded-2xl border border-blue-100 bg-[#f8fbff] p-4 text-xs font-semibold text-slate-600">
-            Naka-log in ka bilang Administrator. Maaari mong pamahalaan ang lahat ng review sa{" "}
+            Naka-log in ka bilang Tagapangasiwa. Maaari mong pamahalaan ang lahat ng review sa{" "}
             <Link href="/admin/reviews" className="text-[#1d4ed8] underline">
-              Ratings & Reviews Management
+              Pamamahala ng Rating at Puna
             </Link>
             .
           </div>
@@ -274,7 +274,7 @@ export function PieceReviews({
                   }}
                   className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600"
                 >
-                  Cancel
+                  Kanselahin
                 </button>
               )}
               <button
@@ -359,7 +359,7 @@ export function PieceReviews({
                 onClick={() => setConfirmDeleteOpen(false)}
                 className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700"
               >
-                Cancel
+                Kanselahin
               </button>
               <button
                 type="button"
@@ -368,7 +368,7 @@ export function PieceReviews({
                 className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
               >
                 {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
-                <span>Confirm Delete</span>
+                <span>Kumpirmahin ang Pagbura</span>
               </button>
             </div>
           </div>

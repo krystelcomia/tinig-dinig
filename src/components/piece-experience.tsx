@@ -566,7 +566,7 @@ export function PieceExperience({
                     ) : (
                       <Headphones className="h-3.5 w-3.5" />
                     )}
-                    {piece.contentType === "video" ? "Video Player" : "Audio Player"}
+                    {piece.contentType === "video" ? "Manunugtog ng Video" : "Manunugtog ng Audio"}
                   </span>
                   <span className="text-xs font-semibold text-blue-200">
                     Progreso: {progressPercent}%

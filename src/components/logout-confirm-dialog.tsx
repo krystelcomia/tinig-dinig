@@ -82,7 +82,7 @@ export function LogoutConfirmButton({
                     Kumpirmahin ang Pag-log Out
                   </h2>
                   <p className="mt-1 text-sm text-slate-600">
-                    Are you sure you want to log out of your account?
+                    Sigurado ka bang nais mong mag-log out sa iyong account?
                   </p>
                 </div>
               </div>
@@ -108,7 +108,7 @@ export function LogoutConfirmButton({
                 onClick={() => setOpen(false)}
                 className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
               >
-                Cancel
+                Kanselahin
               </button>
               <button
                 type="button"
@@ -117,7 +117,7 @@ export function LogoutConfirmButton({
                 className="inline-flex items-center gap-2 rounded-xl bg-[#0b1f3a] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1d4ed8] disabled:opacity-60"
               >
                 {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-                <span>Yes, Log Out</span>
+                <span>Oo, Mag-log Out</span>
               </button>
             </div>
           </div>

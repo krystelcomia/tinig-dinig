@@ -17,7 +17,7 @@ async function AdminLogsContent() {
       <div className="space-y-6">
         <div>
           <h1 className="font-serif text-3xl font-extrabold text-[#0b1f3a]">
-            Admin Activity Logs
+            Talaan ng Aktibidad ng Tagapangasiwa
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Hindi mababagong talaan ng lahat ng mahahalagang aksyon ng tagapangasiwa.
@@ -36,7 +36,7 @@ async function AdminLogsContent() {
                 <thead className="border-b border-blue-100 bg-[#f8fbff] text-xs font-bold uppercase text-slate-500">
                   <tr>
                     <th className="px-5 py-3.5">Petsa at Oras</th>
-                    <th className="px-4 py-3.5">Admin Account</th>
+                    <th className="px-4 py-3.5">Tagapangasiwa</th>
                     <th className="px-4 py-3.5">Aksyon</th>
                     <th className="px-4 py-3.5">Kaugnay na Rekord</th>
                     <th className="px-5 py-3.5">Detalye</th>

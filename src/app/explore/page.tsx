@@ -62,7 +62,7 @@ export default function ExplorePage({
         <ExploreHeader />
       </Suspense>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
+      <main className="w-full flex-1 px-4 py-10 sm:px-6">
         <div className="mb-8">
           <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
             Aklatan ng Tinig-Dinig

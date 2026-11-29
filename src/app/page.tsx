@@ -33,6 +33,56 @@ async function HeaderWithSession() {
   return <SiteHeader viewer={viewer} />;
 }
 
+async function HeroActionButtons() {
+  const viewer = await getCurrentUser();
+  if (viewer) {
+    const dashboardHref = viewer.role === "admin" ? "/admin" : "/dashboard";
+    return (
+      <div className="mt-8 flex flex-wrap items-center gap-3.5">
+        <Link
+          href="/explore"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#1d4ed8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-[#1e40af]"
+        >
+          <Compass className="h-4 w-4" />
+          <span>Tuklasin ang mga Piyesa</span>
+        </Link>
+        <Link
+          href={dashboardHref}
+          className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3.5 text-sm font-bold text-[#0b1f3a] transition hover:border-blue-300 hover:bg-blue-50"
+        >
+          <span>{viewer.role === "admin" ? "Dashboard ng Tagapangasiwa" : "Aking Dashboard"}</span>
+          <ArrowRight className="h-4 w-4 text-[#1d4ed8]" />
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-8 flex flex-wrap items-center gap-3">
+      <Link
+        href="/explore"
+        className="inline-flex items-center gap-2 rounded-xl bg-[#1d4ed8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-[#1e40af]"
+      >
+        <Compass className="h-4 w-4" />
+        <span>Tuklasin ang mga Piyesa</span>
+      </Link>
+      <Link
+        href="/signup"
+        className="inline-flex items-center gap-2 rounded-xl bg-[#0b1f3a] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-950/15 transition hover:bg-[#16345f]"
+      >
+        <span>Magparehistro</span>
+        <ArrowRight className="h-4 w-4 text-sky-300" />
+      </Link>
+      <Link
+        href="/login"
+        className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white/95 px-6 py-3.5 text-sm font-bold text-[#0b1f3a] transition hover:border-blue-300 hover:bg-blue-50"
+      >
+        <span>Mag-log In</span>
+      </Link>
+    </div>
+  );
+}
+
 async function LivePlatformStats() {
   await connection();
   const stats = await getPlatformStats();
@@ -364,7 +414,7 @@ export default function HomePage() {
             aria-hidden="true"
           />
 
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24 lg:px-8">
+          <div className="relative grid w-full items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/85 px-3.5 py-1.5 text-xs font-bold text-[#1d4ed8] shadow-2xs">
                 <Headphones className="h-3.5 w-3.5" />
@@ -378,29 +428,41 @@ export default function HomePage() {
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Pinagsasama ng <strong>TINIG-DINIG</strong> ang malinaw na audio at video na
                 pagtatanghal ng mga akdang Pilipino kasabay ng eksaktong nakasulat na
                 transkrip—upang mapahusay ang pag-unawa, bokabularyo, at pagpapahalaga sa
                 ating panitikan.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/explore"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#1d4ed8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-[#1e40af]"
-                >
-                  <Compass className="h-4 w-4" />
-                  <span>Explore Pieces</span>
-                </Link>
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3.5 text-sm font-bold text-[#0b1f3a] transition hover:border-blue-300 hover:bg-blue-50"
-                >
-                  <span>Get Started</span>
-                  <ArrowRight className="h-4 w-4 text-[#1d4ed8]" />
-                </Link>
-              </div>
+              <Suspense
+                fallback={
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <Link
+                      href="/explore"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#1d4ed8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20"
+                    >
+                      <Compass className="h-4 w-4" />
+                      <span>Tuklasin ang mga Piyesa</span>
+                    </Link>
+                    <Link
+                      href="/signup"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#0b1f3a] px-6 py-3.5 text-sm font-bold text-white"
+                    >
+                      <span>Magparehistro</span>
+                      <ArrowRight className="h-4 w-4 text-sky-300" />
+                    </Link>
+                    <Link
+                      href="/login"
+                      className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3.5 text-sm font-bold text-[#0b1f3a]"
+                    >
+                      <span>Mag-log In</span>
+                    </Link>
+                  </div>
+                }
+              >
+                <HeroActionButtons />
+              </Suspense>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
@@ -425,7 +487,7 @@ export default function HomePage() {
         </section>
 
         {/* PLATFORM STATISTICS */}
-        <section id="insights" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <section id="insights" className="w-full px-4 py-14 sm:px-6">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-serif text-2xl font-bold text-[#0b1f3a]">
@@ -443,7 +505,7 @@ export default function HomePage() {
 
         {/* POPULAR GENRES */}
         <section id="genres" className="border-y border-blue-100 bg-white py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 sm:px-6">
             <div className="mb-8 max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
                 Mga Kategorya ng Panitikan
@@ -463,7 +525,7 @@ export default function HomePage() {
         </section>
 
         {/* FEATURED, RECENT, MOST LISTENED, TOP RATED */}
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <section className="w-full px-4 py-16 sm:px-6">
           <Suspense fallback={<CardsSkeleton count={6} />}>
             <HomepagePieceShowcases />
           </Suspense>
@@ -471,7 +533,7 @@ export default function HomePage() {
 
         {/* ABOUT & HOW IT WORKS */}
         <section id="about" className="border-t border-blue-100 bg-white py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 sm:px-6">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
@@ -540,7 +602,7 @@ export default function HomePage() {
         </section>
 
         {/* CTA BANNER */}
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <section className="w-full px-4 py-16 sm:px-6">
           <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[#0b1f3a] via-[#173566] to-[#1d4ed8] px-6 py-12 text-white shadow-xl sm:px-12">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
@@ -548,8 +610,8 @@ export default function HomePage() {
                   Handa ka na bang palalimin ang iyong pag-unawa sa panitikang Pilipino?
                 </h2>
                 <p className="mt-2 text-sm text-blue-100 sm:text-base">
-                  Gumawa ng libreng student account upang masubaybayan ang iyong pakikinig,
-                  makapag-iwan ng review, at makatanggap ng abiso sa mga bagong akda.
+                  Gumawa ng libreng student account o mag-log in upang masubaybayan ang iyong
+                  pakikinig, makapag-iwan ng puna, at makatanggap ng abiso sa mga bagong akda.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -557,13 +619,13 @@ export default function HomePage() {
                   href="/signup"
                   className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#0b1f3a] shadow-sm transition hover:bg-blue-50"
                 >
-                  Gumawa ng Account
+                  Magparehistro
                 </Link>
                 <Link
-                  href="/explore"
+                  href="/login"
                   className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/20"
                 >
-                  Magbasa Muna
+                  Mag-log In
                 </Link>
               </div>
             </div>

@@ -358,7 +358,7 @@ export function AdminDashboardClient({
         {/* 4. Most Popular Genres */}
         <section className="rounded-3xl border border-blue-100 bg-white p-6 shadow-xs">
           <h2 className="font-serif text-lg font-bold text-[#0b1f3a]">
-            Most Popular Genres
+            Pinakasikat na mga Genre
           </h2>
           <p className="text-xs text-slate-500">
             Pamamahagi ng mga piyesa at pakikinig ayon sa genre

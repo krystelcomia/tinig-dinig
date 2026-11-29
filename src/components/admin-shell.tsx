@@ -29,13 +29,13 @@ interface AdminShellProps {
 }
 
 const ADMIN_NAV = [
-  { href: "/admin", label: "Overview & Charts", icon: LayoutDashboard },
-  { href: "/admin/pieces", label: "Piece Management", icon: Library },
-  { href: "/admin/students", label: "Student Accounts", icon: Users },
-  { href: "/admin/reviews", label: "Ratings & Reviews", icon: Star },
-  { href: "/admin/analytics", label: "Listening Analytics", icon: BarChart3 },
-  { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
-  { href: "/admin/logs", label: "Activity Logs", icon: ClipboardList },
+  { href: "/admin", label: "Pangkalahatang Tanaw", icon: LayoutDashboard },
+  { href: "/admin/pieces", label: "Pamamahala ng Piyesa", icon: Library },
+  { href: "/admin/students", label: "Mga Mag-aaral", icon: Users },
+  { href: "/admin/reviews", label: "Mga Rating at Puna", icon: Star },
+  { href: "/admin/analytics", label: "Analitika ng Pakikinig", icon: BarChart3 },
+  { href: "/admin/announcements", label: "Mga Anunsyo", icon: Megaphone },
+  { href: "/admin/logs", label: "Talaan ng Aktibidad", icon: ClipboardList },
 ];
 
 export function AdminShell({
@@ -57,14 +57,14 @@ export function AdminShell({
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-sky-300" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-sky-200">
-              Administrator
+              Tagapangasiwa
             </span>
           </div>
           <p className="mt-1 text-sm font-bold truncate">{admin.name}</p>
           <p className="text-[11px] text-blue-200 truncate">{admin.email}</p>
         </div>
 
-        <nav className="mt-6 space-y-1.5" aria-label="Admin Navigation">
+        <nav className="mt-6 space-y-1.5" aria-label="Nabigasyon ng Tagapangasiwa">
           {ADMIN_NAV.map((item) => {
             const Icon = item.icon;
             const active =
@@ -102,7 +102,7 @@ export function AdminShell({
             className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-sky-200 hover:bg-white/10 hover:text-white"
           >
             <Compass className="h-4 w-4" />
-            <span>Tingnan ang Public Library</span>
+            <span>Tingnan ang Pampublikong Aklatan</span>
           </Link>
         </div>
       </div>
@@ -121,7 +121,7 @@ export function AdminShell({
           type="button"
           onClick={() => setMobileOpen((o) => !o)}
           className="rounded-xl border border-white/20 p-2"
-          aria-label="Toggle Admin Menu"
+          aria-label="Buksan ang menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -139,11 +139,11 @@ export function AdminShell({
         </div>
       )}
 
-      <div className="mx-auto flex max-w-[1520px]">
+      <div className="flex w-full">
         <aside className="sticky top-0 hidden h-screen w-72 shrink-0 bg-[#0b1f3a] p-5 lg:block">
           {navContent}
         </aside>
-        <main className="min-w-0 flex-1 px-4 py-8 sm:px-8">{children}</main>
+        <main className="min-w-0 flex-1 px-4 py-8 sm:px-6">{children}</main>
       </div>
     </div>
   );

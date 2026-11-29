@@ -17,7 +17,7 @@ async function AdminDashboardContent() {
       <div className="space-y-6">
         <div>
           <h1 className="font-serif text-3xl font-extrabold text-[#0b1f3a]">
-            Admin Dashboard
+            Dashboard ng Tagapangasiwa
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Pangkalahatang pagsusuri ng plataporma, mga piyesa, pakikinig, at aktibidad ng

@@ -8,7 +8,7 @@ export async function SiteFooter() {
   const currentYear = new Date().getFullYear();
   return (
     <footer className="mt-auto border-t border-blue-100 bg-[#0b1f3a] text-blue-100">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="w-full px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <BrandLogo inverted />

@@ -113,7 +113,7 @@ export function ProfileClient({ user }: ProfileClientProps) {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1 block text-xs font-bold uppercase text-slate-600">
-              Email Address
+              Email
             </label>
             <input
               type="email"
@@ -124,7 +124,7 @@ export function ProfileClient({ user }: ProfileClientProps) {
           </div>
           <div>
             <label className="mb-1 block text-xs font-bold uppercase text-slate-600">
-              Student ID
+              Numero ng Mag-aaral
             </label>
             <input
               type="text"

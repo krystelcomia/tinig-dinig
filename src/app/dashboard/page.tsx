@@ -97,7 +97,7 @@ async function StudentDashboardContent() {
                   className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-[#0b1f3a] transition hover:bg-blue-50"
                 >
                   <Compass className="h-4 w-4 text-[#1d4ed8]" />
-                  <span>Explore Pieces</span>
+                  <span>Tuklasin ang mga Piyesa</span>
                 </Link>
                 <Link
                   href="/history"
@@ -277,7 +277,7 @@ async function StudentDashboardContent() {
                     >
                       <Play className="h-3.5 w-3.5 fill-current" />
                       <span>
-                        {item.completed ? "Pakinggan Muli" : "Continue Listening"}
+                        {item.completed ? "Pakinggan Muli" : "Ipagpatuloy ang Pakikinig"}
                       </span>
                     </Link>
                   </div>
@@ -365,8 +365,8 @@ export default function StudentDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#f8fbff] p-8">
-          <div className="mx-auto max-w-6xl space-y-6">
+        <div className="min-h-screen bg-[#f8fbff] p-6">
+          <div className="w-full space-y-6">
             <div className="h-48 animate-pulse rounded-3xl bg-white" />
             <div className="grid gap-4 sm:grid-cols-5">
               {Array.from({ length: 5 }).map((_, i) => (
