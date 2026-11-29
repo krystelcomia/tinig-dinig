@@ -3,7 +3,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 import { getDb, user as userTable, adminActivityLogs } from "@/db";
 
 export interface AuthenticatedUser {
@@ -74,8 +74,9 @@ async function fetchActiveUserById(userId: string): Promise<AuthenticatedUser | 
  * Returns null if unauthenticated or deactivated.
  */
 export const getCurrentUser = cache(async (): Promise<AuthenticatedUser | null> => {
-  const session = await auth.api.getSession({
-    headers: await headers(),
+  const reqHeaders = await headers();
+  const session = await getAuth().api.getSession({
+    headers: reqHeaders,
   });
   if (!session?.user?.id) {
     return null;
@@ -87,7 +88,9 @@ export const getCurrentUser = cache(async (): Promise<AuthenticatedUser | null> 
  * Reads the authenticated user inside a Route Handler from Request headers.
  */
 export async function getApiUser(request: Request): Promise<AuthenticatedUser | null> {
-  const session = await auth.api.getSession({
+  // Access request headers before initializing Better Auth / DB pool so Next.js route prerendering bails out cleanly.
+  request.headers.get("cookie");
+  const session = await getAuth().api.getSession({
     headers: request.headers,
   });
   if (!session?.user?.id) {

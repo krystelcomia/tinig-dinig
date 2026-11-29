@@ -18,18 +18,19 @@ function buildBaseUrl(): string | undefined {
   return "http://localhost:3000";
 }
 
-export const auth = betterAuth({
-  appName: "Tinig-Dinig",
-  baseURL: buildBaseUrl(),
-  secret: process.env.BETTER_AUTH_SECRET,
-  trustedOrigins: [
-    "http://localhost:3000",
-    "https://*.vercel.app",
-  ],
-  database: drizzleAdapter(getDb(), {
-    provider: "pg",
-    transaction: false,
-  }),
+function createAuth() {
+  return betterAuth({
+    appName: "Tinig-Dinig",
+    baseURL: buildBaseUrl(),
+    secret: process.env.BETTER_AUTH_SECRET,
+    trustedOrigins: [
+      "http://localhost:3000",
+      "https://*.vercel.app",
+    ],
+    database: drizzleAdapter(getDb(), {
+      provider: "pg",
+      transaction: false,
+    }),
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
@@ -284,6 +285,21 @@ export const auth = betterAuth({
     }),
     nextCookies(),
   ],
-});
+  });
+}
 
-export type AuthSession = typeof auth.$Infer.Session;
+let _auth: ReturnType<typeof createAuth> | null = null;
+
+/**
+ * Returns the lazily initialized Better Auth instance so build-time module collection
+ * does not open a database pool before request time.
+ */
+export function getAuth() {
+  if (!_auth) {
+    _auth = createAuth();
+  }
+  return _auth;
+}
+
+export type AuthInstance = ReturnType<typeof createAuth>;
+export type AuthSession = AuthInstance["$Infer"]["Session"];

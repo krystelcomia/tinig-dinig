@@ -303,8 +303,8 @@ async function ensureUserAccount(params: {
     return existing.id;
   }
 
-  const { auth } = await import("../lib/auth");
-  const created = await auth.api.createUser({
+  const { getAuth } = await import("../lib/auth");
+  const created = await getAuth().api.createUser({
     body: {
       email: params.email.toLowerCase(),
       password: params.password,
