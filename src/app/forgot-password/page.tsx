@@ -77,29 +77,29 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <AuthGlassShell>
+    <AuthGlassShell maxWidthClass="max-w-lg" backHref="/login">
       <div className="flex items-center gap-3.5">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/30 bg-white/20 text-white backdrop-blur-md">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1d4ed8]/12 text-[#1d4ed8]">
           <KeyRound className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="font-serif text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="font-serif text-2xl font-bold text-[#0b1f3a] sm:text-3xl">
             Pagbawi ng Password
           </h1>
-          <p className="mt-1 text-sm text-sky-100/90">
+          <p className="mt-1 text-sm text-slate-700">
             Gamitin ang iyong 6-digit na recovery code upang makapagtakda ng bagong password.
           </p>
         </div>
       </div>
 
       {resetDone ? (
-        <div className="mt-8 space-y-6">
-          <div className="rounded-2xl border border-emerald-200/60 bg-emerald-500/25 p-6 text-sm text-white backdrop-blur-md">
-            <div className="flex items-center gap-2.5 text-base font-bold">
-              <CheckCircle2 className="h-5 w-5 text-emerald-200" />
+        <div className="mt-7 space-y-5">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/90 p-5 text-sm text-emerald-900">
+            <div className="flex items-center gap-2 font-bold">
+              <CheckCircle2 className="h-5 w-5 text-emerald-600" />
               <span>Matagumpay na Napalitan ang Password!</span>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-emerald-50">
+            <p className="mt-2 text-xs leading-relaxed">
               Na-update na ang iyong password at maaari ka nang mag-log in gamit ang bagong
               password.
             </p>
@@ -107,7 +107,7 @@ export default function ForgotPasswordPage() {
 
           <Link
             href="/login"
-            className="flex w-full items-center justify-center rounded-2xl bg-[#0b1f3a] px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-[#16345f]"
+            className="flex w-full items-center justify-center rounded-2xl bg-[#1d4ed8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition hover:bg-[#1e40af]"
           >
             Magpatuloy sa Pag-log In
           </Link>
@@ -117,16 +117,16 @@ export default function ForgotPasswordPage() {
           {errorMsg && (
             <div
               role="alert"
-              className="mt-6 flex items-start gap-2.5 rounded-2xl border border-red-200/60 bg-red-500/25 px-4 py-3.5 text-sm text-white backdrop-blur-md"
+              className="mt-5 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm text-red-700"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-100" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
                 Email o Username
               </label>
               <input
@@ -135,12 +135,12 @@ export default function ForgotPasswordPage() {
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="juan@paaralan.edu.ph o juan_delacruz"
-                className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
+                className="w-full rounded-2xl border border-blue-200/85 bg-white/85 px-4 py-3 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-4 focus:ring-blue-100"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
                 6-Digit na Recovery Code
               </label>
               <input
@@ -154,12 +154,12 @@ export default function ForgotPasswordPage() {
                   setRecoveryCode(e.target.value.replace(/\D/g, "").slice(0, 6))
                 }
                 placeholder="000000"
-                className="w-full rounded-2xl border border-white/50 bg-white/90 px-4 py-3.5 text-center font-mono text-lg font-extrabold tracking-[0.45em] text-[#0b1f3a] placeholder:tracking-[0.35em] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
+                className="w-full rounded-2xl border border-blue-200/85 bg-white/90 px-4 py-3 text-center font-mono text-lg font-extrabold tracking-[0.45em] text-[#0b1f3a] placeholder:tracking-[0.35em] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-4 focus:ring-blue-100"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
                 Bagong Password
               </label>
               <div className="relative">
@@ -169,7 +169,7 @@ export default function ForgotPasswordPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Hindi bababa sa 8 karakter"
-                  className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 pr-12 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
+                  className="w-full rounded-2xl border border-blue-200/85 bg-white/85 px-4 py-3 pr-12 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-4 focus:ring-blue-100"
                 />
                 <button
                   type="button"
@@ -181,14 +181,14 @@ export default function ForgotPasswordPage() {
                 </button>
               </div>
               {newPassword && (
-                <p className="mt-1.5 text-xs font-semibold text-sky-100">
-                  Lakas ng Password: <span className="text-white">{strength.label}</span>
+                <p className="mt-1.5 text-xs font-semibold text-slate-700">
+                  Lakas ng Password: <span className="text-[#1d4ed8]">{strength.label}</span>
                 </p>
               )}
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
                 Kumpirmahin ang Bagong Password
               </label>
               <input
@@ -197,24 +197,24 @@ export default function ForgotPasswordPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Ulitin ang bagong password"
-                className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
+                className="w-full rounded-2xl border border-blue-200/85 bg-white/85 px-4 py-3 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-4 focus:ring-blue-100"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0b1f3a] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-blue-950/35 transition hover:bg-[#16345f] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition hover:bg-[#1e40af] disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>I-save ang Bagong Password</span>
             </button>
           </form>
 
-          <p className="mt-8 border-t border-white/20 pt-6 text-center text-xs text-sky-100">
+          <p className="mt-6 border-t border-blue-200/60 pt-4 text-center text-xs text-slate-700">
             Naalala mo na ang iyong password?{" "}
-            <Link href="/login" className="font-bold text-white underline-offset-4 hover:underline">
-              Bumalik sa Pag-log In
+            <Link href="/login" className="font-bold text-[#1d4ed8] hover:underline">
+              Mag-log In dito
             </Link>
           </p>
         </>

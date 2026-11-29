@@ -155,16 +155,16 @@ export default function SignUpPage() {
   }
 
   return (
-    <AuthGlassShell>
+    <AuthGlassShell maxWidthClass="max-w-2xl" backHref="/">
       <div className="flex items-center gap-3.5">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/30 bg-white/20 text-white backdrop-blur-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#1d4ed8]/12 text-[#1d4ed8]">
           <UserPlus className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="font-serif text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="font-serif text-2xl font-bold text-[#0b1f3a]">
             Pagpaparehistro ng Mag-aaral
           </h1>
-          <p className="mt-1 text-sm text-sky-100/90">
+          <p className="text-sm text-slate-700">
             Gumawa ng account upang makapakinig at masubaybayan ang iyong pag-usad.
           </p>
         </div>
@@ -173,137 +173,145 @@ export default function SignUpPage() {
       {errorMsg && (
         <div
           role="alert"
-          className="mt-6 flex items-start gap-2.5 rounded-2xl border border-red-200/60 bg-red-500/25 px-4 py-3.5 text-sm text-white backdrop-blur-md"
+          className="mt-4 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm text-red-700"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-100" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-        <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
-            Buong Pangalan <span className="text-amber-300">*</span>
-          </label>
-          <input
-            type="text"
-            required
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            placeholder="Hal. Juan Dela Cruz"
-            className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
-            Numero ng Mag-aaral <span className="text-amber-300">*</span>
-          </label>
-          <input
-            type="text"
-            required
-            value={studentId}
-            onChange={(e) => setStudentId(e.target.value)}
-            placeholder="Hal. 2026-00123"
-            className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
-            Email <span className="text-amber-300">*</span>
-          </label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="juan@paaralan.edu.ph"
-            className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
-            Username <span className="text-amber-300">*</span>
-          </label>
-          <input
-            type="text"
-            required
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="juan_delacruz"
-            className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
-            Baitang at Seksyon (Opsyonal)
-          </label>
-          <input
-            type="text"
-            value={gradeOrSection}
-            onChange={(e) => setGradeOrSection(e.target.value)}
-            placeholder="Hal. Baitang 10 - Rizal"
-            className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
-            Password <span className="text-amber-300">*</span>
-          </label>
-          <div className="relative">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        {/* Row 1: Full Name + Student ID */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Buong Pangalan <span className="text-red-500">*</span>
+            </label>
             <input
-              type={showPassword ? "text" : "password"}
+              type="text"
               required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Hindi bababa sa 8 karakter"
-              className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 pr-12 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="Hal. Juan Dela Cruz"
+              className="w-full rounded-xl border border-blue-200/85 bg-white/85 px-3.5 py-2.5 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-3 focus:ring-blue-100"
             />
-            <button
-              type="button"
-              onClick={() => setShowPassword((s) => !s)}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0b1f3a]"
-              aria-label={showPassword ? "Itago ang password" : "Ipakita ang password"}
-            >
-              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
           </div>
 
-          {password.length > 0 && (
-            <div className="mt-3 rounded-2xl border border-white/30 bg-white/85 p-3.5 text-[#0b1f3a] backdrop-blur-md">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-600">Lakas ng Password:</span>
-                <span
-                  className={`font-bold ${
+          <div>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Numero ng Mag-aaral <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              value={studentId}
+              onChange={(e) => setStudentId(e.target.value)}
+              placeholder="Hal. 2026-00123"
+              className="w-full rounded-xl border border-blue-200/85 bg-white/85 px-3.5 py-2.5 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-3 focus:ring-blue-100"
+            />
+          </div>
+        </div>
+
+        {/* Row 2: Email + Username */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Email <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="juan@paaralan.edu.ph"
+              className="w-full rounded-xl border border-blue-200/85 bg-white/85 px-3.5 py-2.5 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-3 focus:ring-blue-100"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Username <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="juan_delacruz"
+              className="w-full rounded-xl border border-blue-200/85 bg-white/85 px-3.5 py-2.5 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-3 focus:ring-blue-100"
+            />
+          </div>
+        </div>
+
+        {/* Row 3: Password + Confirm Password */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Password <span className="text-red-500">*</span>
+            </label>
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Hindi bababa sa 8 karakter"
+                className="w-full rounded-xl border border-blue-200/85 bg-white/85 px-3.5 py-2.5 pr-10 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-3 focus:ring-blue-100"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((s) => !s)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0b1f3a]"
+                aria-label={showPassword ? "Itago ang password" : "Ipakita ang password"}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Kumpirmahin ang Password <span className="text-red-500">*</span>
+            </label>
+            <div className="relative">
+              <input
+                type={showConfirm ? "text" : "password"}
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Ulitin ang password"
+                className="w-full rounded-xl border border-blue-200/85 bg-white/85 px-3.5 py-2.5 pr-10 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-3 focus:ring-blue-100"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirm((s) => !s)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0b1f3a]"
+                aria-label={showConfirm ? "Itago ang password" : "Ipakita ang password"}
+              >
+                {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {password.length > 0 && (
+          <div className="rounded-xl border border-blue-100 bg-white/85 px-3.5 py-2.5 backdrop-blur-md">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-slate-600">
+                Lakas ng Password:{" "}
+                <strong
+                  className={
                     strength.score >= 3
                       ? "text-emerald-700"
                       : strength.score >= 2
                         ? "text-amber-700"
                         : "text-red-600"
-                  }`}
+                  }
                 >
                   {strength.label}
-                </span>
-              </div>
-              <div className="mt-1.5 grid grid-cols-4 gap-1.5">
-                {[1, 2, 3, 4].map((step) => (
-                  <div
-                    key={step}
-                    className={`h-1.5 rounded-full ${
-                      strength.score >= step
-                        ? strength.score >= 3
-                          ? "bg-emerald-500"
-                          : "bg-amber-500"
-                        : "bg-slate-200"
-                    }`}
-                  />
-                ))}
-              </div>
-              <div className="mt-2 grid grid-cols-2 gap-1 text-[11px] text-slate-600">
+                </strong>
+              </span>
+              <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
                 <span className="inline-flex items-center gap-1">
                   <CheckCircle2
                     className={`h-3 w-3 ${strength.checks.minLength ? "text-emerald-600" : "text-slate-300"}`}
@@ -314,7 +322,7 @@ export default function SignUpPage() {
                   <CheckCircle2
                     className={`h-3 w-3 ${strength.checks.hasUpper && strength.checks.hasLower ? "text-emerald-600" : "text-slate-300"}`}
                   />
-                  Malaki at maliit na titik
+                  Malaki at maliit
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <CheckCircle2
@@ -322,112 +330,97 @@ export default function SignUpPage() {
                   />
                   May numero
                 </span>
-                <span className="inline-flex items-center gap-1">
-                  <CheckCircle2
-                    className={`h-3 w-3 ${strength.checks.hasSpecial ? "text-emerald-600" : "text-slate-300"}`}
-                  />
-                  Espesyal na simbolo
-                </span>
               </div>
             </div>
-          )}
-        </div>
-
-        <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
-            Kumpirmahin ang Password <span className="text-amber-300">*</span>
-          </label>
-          <div className="relative">
-            <input
-              type={showConfirm ? "text" : "password"}
-              required
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Ulitin ang password"
-              className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 pr-12 text-sm text-[#0b1f3a] placeholder:text-slate-500 outline-none backdrop-blur-md transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
-            />
-            <button
-              type="button"
-              onClick={() => setShowConfirm((s) => !s)}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0b1f3a]"
-              aria-label={showConfirm ? "Itago ang password" : "Ipakita ang password"}
-            >
-              {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
           </div>
-        </div>
+        )}
 
-        {/* 6-Digit Recovery Code Field + Reminder */}
-        <div className="rounded-2xl border border-white/35 bg-white/14 p-4 backdrop-blur-md">
-          <div className="flex items-center justify-between gap-2">
-            <label className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white">
-              <KeyRound className="h-3.5 w-3.5 text-amber-300" />
-              <span>6-Digit na Recovery Code</span>
-              <span className="text-amber-300">*</span>
+        {/* Row 4: Grade/Section + 6-Digit Recovery Code */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Baitang at Seksyon (Opsyonal)
             </label>
-            <span
-              className={`text-[11px] font-bold ${
-                recoveryCode.length === 6 ? "text-emerald-200" : "text-sky-100"
-              }`}
-            >
-              {recoveryCode.length}/6 numero
-            </span>
-          </div>
-
-          <div className="relative mt-2.5">
             <input
-              type={showRecoveryCode ? "text" : "password"}
-              inputMode="numeric"
-              pattern="[0-9]{6}"
-              maxLength={6}
-              required
-              value={recoveryCode}
-              onChange={(e) =>
-                setRecoveryCode(e.target.value.replace(/\D/g, "").slice(0, 6))
-              }
-              placeholder="000000"
-              className="w-full rounded-2xl border border-white/55 bg-white/90 px-4 py-3.5 pr-12 text-center font-mono text-lg font-extrabold tracking-[0.45em] text-[#0b1f3a] placeholder:tracking-[0.35em] placeholder:text-slate-400 outline-none transition focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
+              type="text"
+              value={gradeOrSection}
+              onChange={(e) => setGradeOrSection(e.target.value)}
+              placeholder="Hal. Baitang 10 - Rizal"
+              className="w-full rounded-xl border border-blue-200/85 bg-white/85 px-3.5 py-2.5 text-sm text-[#0b1f3a] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-3 focus:ring-blue-100"
             />
-            <button
-              type="button"
-              onClick={() => setShowRecoveryCode((s) => !s)}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0b1f3a]"
-              aria-label={
-                showRecoveryCode ? "Itago ang recovery code" : "Ipakita ang recovery code"
-              }
-            >
-              {showRecoveryCode ? (
-                <EyeOff className="h-4 w-4" />
-              ) : (
-                <Eye className="h-4 w-4" />
-              )}
-            </button>
           </div>
 
-          <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-amber-200/50 bg-amber-400/20 px-3.5 py-2.5 text-xs leading-relaxed text-amber-50">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" />
-            <p>
-              <strong>Mahalagang Paalala:</strong> Huwag kalimutan o iwala ang iyong
-              6-digit na recovery code. Ito ang gagamitin mong susi upang mapalitan ang
-              iyong password sakaling makalimutan mo ito.
-            </p>
+          <div>
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <label className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-700">
+                <KeyRound className="h-3.5 w-3.5 text-[#1d4ed8]" />
+                <span>6-Digit na Recovery Code</span>
+                <span className="text-red-500">*</span>
+              </label>
+              <span
+                className={`text-[11px] font-bold ${
+                  recoveryCode.length === 6 ? "text-emerald-700" : "text-slate-600"
+                }`}
+              >
+                {recoveryCode.length}/6
+              </span>
+            </div>
+            <div className="relative">
+              <input
+                type={showRecoveryCode ? "text" : "password"}
+                inputMode="numeric"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                required
+                value={recoveryCode}
+                onChange={(e) =>
+                  setRecoveryCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                }
+                placeholder="000000"
+                className="w-full rounded-xl border border-blue-200/85 bg-white/90 px-3.5 py-2 pr-10 text-center font-mono text-base font-extrabold tracking-[0.4em] text-[#0b1f3a] placeholder:tracking-[0.3em] placeholder:text-slate-400 outline-none backdrop-blur-md transition focus:border-[#1d4ed8] focus:bg-white focus:ring-3 focus:ring-blue-100"
+              />
+              <button
+                type="button"
+                onClick={() => setShowRecoveryCode((s) => !s)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0b1f3a]"
+                aria-label={
+                  showRecoveryCode ? "Itago ang recovery code" : "Ipakita ang recovery code"
+                }
+              >
+                {showRecoveryCode ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/30 bg-white/15 p-3.5 text-xs text-sky-50 backdrop-blur-md">
+        {/* Recovery Code Reminder */}
+        <div className="flex items-start gap-2.5 rounded-xl border border-amber-300/80 bg-amber-50/90 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950 backdrop-blur-sm">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+          <p>
+            <strong>Mahalagang Paalala:</strong> Huwag kalimutan o iwala ang iyong
+            6-digit na recovery code. Ito ang gagamitin mong susi upang mapalitan ang iyong
+            password sakaling makalimutan mo ito.
+          </p>
+        </div>
+
+        <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-blue-200/70 bg-white/75 p-3 text-xs text-slate-700 backdrop-blur-sm">
           <input
             type="checkbox"
             checked={agreedTerms}
             onChange={(e) => setAgreedTerms(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-white/60 text-[#1d4ed8] focus:ring-sky-300"
+            className="mt-0.5 h-4 w-4 rounded border-blue-300 text-[#1d4ed8] focus:ring-[#1d4ed8]"
           />
           <span>
             Sumasang-ayon ako sa{" "}
-            <Link href="/terms" className="font-bold text-white underline">
+            <Link href="/terms" className="font-bold text-[#1d4ed8] hover:underline">
               Mga Tuntunin ng Paggamit
             </Link>{" "}
             at{" "}
-            <Link href="/privacy" className="font-bold text-white underline">
+            <Link href="/privacy" className="font-bold text-[#1d4ed8] hover:underline">
               Patakaran sa Privacy
             </Link>{" "}
             ng TINIG-DINIG.
@@ -437,16 +430,16 @@ export default function SignUpPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0b1f3a] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-blue-950/35 transition hover:bg-[#16345f] disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition hover:bg-[#1e40af] disabled:opacity-60"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           <span>Magparehistro</span>
         </button>
       </form>
 
-      <p className="mt-8 border-t border-white/20 pt-6 text-center text-xs text-sky-100">
+      <p className="mt-5 border-t border-blue-200/60 pt-4 text-center text-xs text-slate-700">
         Mayroon ka na bang account?{" "}
-        <Link href="/login" className="font-bold text-white underline-offset-4 hover:underline">
+        <Link href="/login" className="font-bold text-[#1d4ed8] hover:underline">
           Mag-log In dito
         </Link>
       </p>

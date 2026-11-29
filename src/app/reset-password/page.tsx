@@ -67,29 +67,29 @@ function ResetPasswordForm() {
   return (
     <>
       <div className="flex items-center gap-3.5">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/30 bg-white/20 text-white backdrop-blur-md">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1d4ed8]/12 text-[#1d4ed8]">
           <ShieldCheck className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="font-serif text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="font-serif text-2xl font-bold text-[#0b1f3a] sm:text-3xl">
             Magtakda ng Bagong Password
           </h1>
-          <p className="mt-1 text-sm text-sky-100/90">
+          <p className="mt-1 text-sm text-slate-700">
             Pumili ng malakas at ligtas na password para sa iyong account.
           </p>
         </div>
       </div>
 
       {errorMsg && (
-        <div className="mt-6 flex items-start gap-2 rounded-2xl border border-red-200/60 bg-red-500/25 px-4 py-3.5 text-sm text-white backdrop-blur-md">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-100" />
+        <div className="mt-5 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm text-red-700">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
             Bagong Password
           </label>
           <div className="relative">
@@ -98,7 +98,7 @@ function ResetPasswordForm() {
               required
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 pr-12 text-sm text-[#0b1f3a] outline-none backdrop-blur-md focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
+              className="w-full rounded-2xl border border-blue-200/85 bg-white/85 px-4 py-3 pr-12 text-sm text-[#0b1f3a] outline-none backdrop-blur-md focus:border-[#1d4ed8] focus:bg-white focus:ring-4 focus:ring-blue-100"
             />
             <button
               type="button"
@@ -109,14 +109,14 @@ function ResetPasswordForm() {
             </button>
           </div>
           {newPassword && (
-            <p className="mt-1.5 text-xs font-semibold text-sky-100">
-              Lakas: <span className="text-white">{strength.label}</span>
+            <p className="mt-1.5 text-xs font-semibold text-slate-700">
+              Lakas: <span className="text-[#1d4ed8]">{strength.label}</span>
             </p>
           )}
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-sky-100">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
             Kumpirmahin ang Bagong Password
           </label>
           <input
@@ -124,23 +124,23 @@ function ResetPasswordForm() {
             required
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full rounded-2xl border border-white/50 bg-white/85 px-4 py-3.5 text-sm text-[#0b1f3a] outline-none backdrop-blur-md focus:border-white focus:bg-white focus:ring-4 focus:ring-sky-300/40"
+            className="w-full rounded-2xl border border-blue-200/85 bg-white/85 px-4 py-3 text-sm text-[#0b1f3a] outline-none backdrop-blur-md focus:border-[#1d4ed8] focus:bg-white focus:ring-4 focus:ring-blue-100"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0b1f3a] px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-[#16345f] disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition hover:bg-[#1e40af] disabled:opacity-60"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           <span>I-save ang Bagong Password</span>
         </button>
       </form>
 
-      <p className="mt-8 border-t border-white/20 pt-6 text-center text-xs text-sky-100">
-        <Link href="/login" className="font-bold text-white underline-offset-4 hover:underline">
-          Bumalik sa Pag-log In
+      <p className="mt-6 border-t border-blue-200/60 pt-4 text-center text-xs text-slate-700">
+        <Link href="/login" className="font-bold text-[#1d4ed8] hover:underline">
+          Mag-log In dito
         </Link>
       </p>
     </>
@@ -149,8 +149,8 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <AuthGlassShell>
-      <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-white/20" />}>
+    <AuthGlassShell maxWidthClass="max-w-lg" backHref="/login">
+      <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-white/40" />}>
         <ResetPasswordForm />
       </Suspense>
     </AuthGlassShell>

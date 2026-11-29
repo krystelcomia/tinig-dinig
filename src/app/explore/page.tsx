@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { getCurrentUser } from "@/lib/dal";
 import { explorePublishedPieces, getPopularGenresWithCounts } from "@/lib/queries/public";
 import { SiteHeader } from "@/components/site-header";
@@ -15,6 +16,7 @@ async function ExploreContent({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await connection();
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q : "";
   const genre = typeof params.genre === "string" ? params.genre : "all";
