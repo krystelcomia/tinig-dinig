@@ -35,6 +35,7 @@ export const user = pgTable(
     studentId: text("student_id").unique(),
     accountStatus: text("account_status").notNull().default("active"), // "active" | "deactivated"
     gradeOrSection: text("grade_or_section"),
+    assignedAdminId: text("assigned_admin_id"),
     termsAcceptedAt: timestamp("terms_accepted_at", { withTimezone: true }),
     recoveryCodeHash: text("recovery_code_hash"),
     preferredFontSize: integer("preferred_font_size").notNull().default(18),
@@ -46,6 +47,7 @@ export const user = pgTable(
   (t) => [
     index("user_role_idx").on(t.role),
     index("user_status_idx").on(t.accountStatus),
+    index("user_assigned_admin_idx").on(t.assignedAdminId),
     index("user_created_at_idx").on(t.createdAt),
   ]
 );

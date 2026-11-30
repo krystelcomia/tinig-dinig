@@ -16,12 +16,16 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
 import { LogoutConfirmButton } from "./logout-confirm-dialog";
+import { ImpersonationBanner } from "./impersonation-banner";
 
 interface StudentShellProps {
   user: {
+    id?: string;
     name: string;
     username: string | null;
     studentId: string | null;
+    impersonatedBy?: string | null;
+    impersonatedAdminName?: string | null;
   };
   unreadNotifications: number;
   children: React.ReactNode;
@@ -101,8 +105,17 @@ export function StudentShell({
 
   return (
     <div className="min-h-screen bg-[#f8fbff]">
-      {/* Mobile Header */}
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-blue-100 bg-white px-4 lg:hidden">
+      <div className="sticky top-0 z-40">
+        {user.impersonatedBy ? (
+          <ImpersonationBanner
+            studentId={user.id}
+            studentName={user.name}
+            adminName={user.impersonatedAdminName}
+          />
+        ) : null}
+
+        {/* Mobile Header */}
+        <header className="flex h-16 items-center justify-between border-b border-blue-100 bg-white px-4 lg:hidden">
         <BrandLogo href="/" />
         <div className="flex items-center gap-2">
           <Link
@@ -126,7 +139,8 @@ export function StudentShell({
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </header>
+        </header>
+      </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
@@ -143,7 +157,13 @@ export function StudentShell({
 
       {/* Desktop Layout */}
       <div className="flex w-full">
-        <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-r border-blue-100 bg-white p-5 lg:block">
+        <aside
+          className={`sticky hidden w-72 shrink-0 border-r border-blue-100 bg-white p-5 lg:block ${
+            user.impersonatedBy
+              ? "top-11 h-[calc(100vh-2.75rem)]"
+              : "top-0 h-screen"
+          }`}
+        >
           {navContent}
         </aside>
         <main className="min-w-0 flex-1 px-4 py-8 sm:px-6">{children}</main>

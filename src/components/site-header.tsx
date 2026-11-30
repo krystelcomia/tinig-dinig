@@ -5,12 +5,15 @@ import Link from "next/link";
 import { Menu, X, LayoutDashboard, ShieldCheck, Compass } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
 import { LogoutConfirmButton } from "./logout-confirm-dialog";
+import { ImpersonationBanner } from "./impersonation-banner";
 
 interface SiteHeaderProps {
   viewer?: {
     id: string;
     name: string;
     role: "student" | "admin";
+    impersonatedBy?: string | null;
+    impersonatedAdminName?: string | null;
   } | null;
 }
 
@@ -26,7 +29,15 @@ export function SiteHeader({ viewer }: SiteHeaderProps) {
   const dashboardHref = viewer?.role === "admin" ? "/admin" : "/dashboard";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-blue-100/80 bg-white/90 backdrop-blur-md">
+    <div className="sticky top-0 z-40">
+      {viewer?.impersonatedBy ? (
+        <ImpersonationBanner
+          studentId={viewer.id}
+          studentName={viewer.name}
+          adminName={viewer.impersonatedAdminName}
+        />
+      ) : null}
+      <header className="border-b border-blue-100/80 bg-white/90 backdrop-blur-md">
       <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6">
         <BrandLogo href="/" />
 
@@ -110,6 +121,7 @@ export function SiteHeader({ viewer }: SiteHeaderProps) {
           )}
         </div>
       )}
-    </header>
+      </header>
+    </div>
   );
 }

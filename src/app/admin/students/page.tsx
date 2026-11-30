@@ -1,14 +1,15 @@
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/dal";
-import { getAdminStudentsList } from "@/lib/queries/admin";
+import { getAdminAccountsList, getAdminStudentsList } from "@/lib/queries/admin";
 import { getNotificationsForUser } from "@/lib/queries/student";
 import { AdminShell } from "@/components/admin-shell";
 import { AdminStudentsClient } from "@/components/admin-students-client";
 
 async function AdminStudentsContent() {
   const admin = await requireAdmin();
-  const [students, notifData] = await Promise.all([
+  const [students, admins, notifData] = await Promise.all([
     getAdminStudentsList(),
+    getAdminAccountsList(),
     getNotificationsForUser(admin.id),
   ]);
 
@@ -20,11 +21,15 @@ async function AdminStudentsContent() {
             Pamamahala ng Account ng mga Mag-aaral
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Subaybayan ang mga nakarehistrong mag-aaral, aktibidad ng pakikinig, at katayuan
-            ng account.
+            Subaybayan at ikonekta ang mga nakarehistrong mag-aaral, aktibidad ng
+            pakikinig, at katayuan ng account.
           </p>
         </div>
-        <AdminStudentsClient initialStudents={students} />
+        <AdminStudentsClient
+          initialStudents={students}
+          admins={admins}
+          currentAdminId={admin.id}
+        />
       </div>
     </AdminShell>
   );

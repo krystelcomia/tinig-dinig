@@ -338,17 +338,33 @@ export async function getAdminStudentsList(search = "", status = "all") {
       username: userTable.username,
       studentId: userTable.studentId,
       gradeOrSection: userTable.gradeOrSection,
+      assignedAdminId: userTable.assignedAdminId,
+      assignedAdminName: sql<string | null>`(SELECT u2.name FROM "user" u2 WHERE u2.id = "user"."assigned_admin_id" LIMIT 1)`,
       accountStatus: userTable.accountStatus,
       banned: userTable.banned,
       createdAt: userTable.createdAt,
-      exploredCount: sql<number>`(SELECT COUNT(*)::int FROM listening_history lh WHERE lh.student_id = ${userTable.id})`,
-      completedCount: sql<number>`(SELECT COUNT(*)::int FROM listening_history lh WHERE lh.student_id = ${userTable.id} AND lh.completed = true)`,
-      totalListenedSeconds: sql<number>`(SELECT COALESCE(SUM(ls.duration_seconds), 0)::int FROM listening_sessions ls WHERE ls.student_id = ${userTable.id})`,
-      reviewCount: sql<number>`(SELECT COUNT(*)::int FROM reviews rv WHERE rv.student_id = ${userTable.id})`,
+      exploredCount: sql<number>`(SELECT COUNT(*)::int FROM listening_history lh WHERE lh.student_id = "user"."id")`,
+      completedCount: sql<number>`(SELECT COUNT(*)::int FROM listening_history lh WHERE lh.student_id = "user"."id" AND lh.completed = true)`,
+      totalListenedSeconds: sql<number>`(SELECT COALESCE(SUM(ls.duration_seconds), 0)::int FROM listening_sessions ls WHERE ls.student_id = "user"."id")`,
+      reviewCount: sql<number>`(SELECT COUNT(*)::int FROM reviews rv WHERE rv.student_id = "user"."id")`,
     })
     .from(userTable)
     .where(and(...conditions))
     .orderBy(desc(userTable.createdAt));
+}
+
+export async function getAdminAccountsList() {
+  const db = getDb();
+  return db
+    .select({
+      id: userTable.id,
+      name: userTable.name,
+      email: userTable.email,
+      username: userTable.username,
+    })
+    .from(userTable)
+    .where(eq(userTable.role, "admin"))
+    .orderBy(asc(userTable.name));
 }
 
 export async function getAdminStudentDetail(studentId: string) {
@@ -361,6 +377,8 @@ export async function getAdminStudentDetail(studentId: string) {
       username: userTable.username,
       studentId: userTable.studentId,
       gradeOrSection: userTable.gradeOrSection,
+      assignedAdminId: userTable.assignedAdminId,
+      assignedAdminName: sql<string | null>`(SELECT u2.name FROM "user" u2 WHERE u2.id = "user"."assigned_admin_id" LIMIT 1)`,
       accountStatus: userTable.accountStatus,
       banned: userTable.banned,
       banReason: userTable.banReason,

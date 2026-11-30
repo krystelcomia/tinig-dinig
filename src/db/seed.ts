@@ -359,7 +359,7 @@ async function main() {
     studentId: null,
   });
 
-  await ensureUserAccount({
+  const studentId = await ensureUserAccount({
     email: "juan@tinigdinig.ph",
     username: "juan_delacruz",
     name: "Juan Dela Cruz",
@@ -368,7 +368,11 @@ async function main() {
     studentId: "2026-00101",
     gradeOrSection: "Baitang 10 - Rizal",
   });
-  console.log("Ensured Admin & Demo Student accounts.");
+  await db
+    .update(userTable)
+    .set({ assignedAdminId: adminId, updatedAt: new Date() })
+    .where(eq(userTable.id, studentId));
+  console.log("Ensured Admin & Demo Student accounts (linked).");
 
   // 3. Seed authentic Text-Only literary pieces
   for (const item of TEXT_ONLY_PIECES) {

@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { getAuth } from "@/lib/auth";
 import { getDb, user as userTable, adminActivityLogs } from "@/db";
 
@@ -16,6 +16,9 @@ export interface AuthenticatedUser {
   studentId: string | null;
   accountStatus: "active" | "deactivated";
   gradeOrSection: string | null;
+  assignedAdminId: string | null;
+  impersonatedBy: string | null;
+  impersonatedAdminName: string | null;
   preferredFontSize: number;
   preferredLineSpacing: string;
   emailNotifications: boolean;
@@ -23,7 +26,10 @@ export interface AuthenticatedUser {
   createdAt: Date;
 }
 
-async function fetchActiveUserById(userId: string): Promise<AuthenticatedUser | null> {
+async function fetchActiveUserById(
+  userId: string,
+  impersonatedBy: string | null = null
+): Promise<AuthenticatedUser | null> {
   const db = getDb();
   const [row] = await db
     .select({
@@ -37,6 +43,7 @@ async function fetchActiveUserById(userId: string): Promise<AuthenticatedUser | 
       studentId: userTable.studentId,
       accountStatus: userTable.accountStatus,
       gradeOrSection: userTable.gradeOrSection,
+      assignedAdminId: userTable.assignedAdminId,
       preferredFontSize: userTable.preferredFontSize,
       preferredLineSpacing: userTable.preferredLineSpacing,
       emailNotifications: userTable.emailNotifications,
@@ -51,6 +58,20 @@ async function fetchActiveUserById(userId: string): Promise<AuthenticatedUser | 
     return null;
   }
 
+  let validImpersonatedBy: string | null = null;
+  let impersonatedAdminName: string | null = null;
+  if (impersonatedBy) {
+    const [impAdmin] = await db
+      .select({ id: userTable.id, name: userTable.name })
+      .from(userTable)
+      .where(and(eq(userTable.id, impersonatedBy), eq(userTable.role, "admin")))
+      .limit(1);
+    if (impAdmin) {
+      validImpersonatedBy = impAdmin.id;
+      impersonatedAdminName = impAdmin.name;
+    }
+  }
+
   return {
     id: row.id,
     name: row.name,
@@ -61,6 +82,9 @@ async function fetchActiveUserById(userId: string): Promise<AuthenticatedUser | 
     studentId: row.studentId,
     accountStatus: "active",
     gradeOrSection: row.gradeOrSection,
+    assignedAdminId: row.assignedAdminId,
+    impersonatedBy: validImpersonatedBy,
+    impersonatedAdminName,
     preferredFontSize: row.preferredFontSize,
     preferredLineSpacing: row.preferredLineSpacing,
     emailNotifications: row.emailNotifications,
@@ -81,7 +105,9 @@ export const getCurrentUser = cache(async (): Promise<AuthenticatedUser | null> 
   if (!session?.user?.id) {
     return null;
   }
-  return fetchActiveUserById(session.user.id);
+  const impersonatedBy =
+    (session.session as { impersonatedBy?: string | null }).impersonatedBy ?? null;
+  return fetchActiveUserById(session.user.id, impersonatedBy);
 });
 
 /**
@@ -96,7 +122,9 @@ export async function getApiUser(request: Request): Promise<AuthenticatedUser | 
   if (!session?.user?.id) {
     return null;
   }
-  return fetchActiveUserById(session.user.id);
+  const impersonatedBy =
+    (session.session as { impersonatedBy?: string | null }).impersonatedBy ?? null;
+  return fetchActiveUserById(session.user.id, impersonatedBy);
 }
 
 export async function requireUser(): Promise<AuthenticatedUser> {
